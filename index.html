@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Our Love Book ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Handwritten Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  background:linear-gradient(#ffe6f0,#fffafc);
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Georgia',serif;
+  overflow:hidden;
+}
+
+/* PASSWORD */
+#lock{
+  position:fixed; inset:0;
+  background:#ffe6ef;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+}
+#lock input{
+  padding:10px; border-radius:20px;
+  border:1px solid #ccc;
+  text-align:center;
+}
+#lock button{
+  margin-top:10px;
+  padding:8px 20px;
+  border:none;
+  border-radius:20px;
+  background:#ff4d6d;
+  color:white;
+}
+
+/* FLOATING KISS & HEART */
+.float{
+  position:absolute;
+  animation:floatUp 6s linear infinite;
+  font-size:22px;
+}
+@keyframes floatUp{
+  0%{bottom:-20px; opacity:1;}
+  100%{bottom:100%; opacity:0;}
+}
+
+/* BOOK */
+.book{
+  width:340px;
+  height:480px;
+  perspective:2000px;
+  position:relative;
+}
+.page{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:#fffaf4;
+  border-radius:14px;
+  border:4px solid #f2a1b3;
+  padding:18px;
+  box-sizing:border-box;
+  transform-origin:left;
+  transition:transform 1.5s;
+}
+.cover{
+  background:linear-gradient(135deg,#ff758f,#ffb3c6);
+  color:white;
+  z-index:6;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  font-size:26px;
+}
+.page1{z-index:5;}
+.page2{z-index:4;}
+.page3{z-index:3;}
+.page4{z-index:2;}
+
+.open .cover{transform:rotateY(-160deg);}
+.open .page1{transform:rotateY(-150deg);}
+.open2 .page2{transform:rotateY(-150deg);}
+.open3 .page3{transform:rotateY(-150deg);}
+
+button{
+  background:#ff4d6d;
+  color:white;
+  border:none;
+  padding:8px 16px;
+  border-radius:20px;
+  margin-top:8px;
+}
+input,textarea{
+  width:100%;
+  padding:6px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  margin-top:6px;
+}
+
+/* PHOTO FIXED FOR BIG IMAGE */
+.photo{
+  width: 100%;        /* Page ki width ke hisaab se scale ho jaye */
+  max-height: 250px;  /* Badi image ko page me fit karne ke liye height limit */
+  object-fit: contain; /* Image stretch ya crop na ho, proportion maintain rahe */
+  border-radius: 12px;
+  margin-top: 8px;
+  display:block;
+}
+
+/* HANDWRITTEN LETTER */
+.letter{
+  font-family:'Dancing Script',cursive;
+  font-size:22px;
+  line-height:1.4;
+  white-space:pre-wrap;
+  border-left:3px solid #ff4d6d;
+  padding-left:12px;
+}
+
+/* FINAL POPUP */
+#popup{
+  position:fixed; inset:0;
+  background:rgba(0,0,0,0.6);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:1000;
+}
+#popup div{
+  background:white;
+  padding:25px;
+  border-radius:20px;
+  text-align:center;
+  animation:pop 0.5s ease;
+}
+@keyframes pop{
+  from{transform:scale(0.5);}
+  to{transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD LOCK -->
+<div id="lock">
+  <h2>🔐 Enter Our Secret Password 💖</h2>
+  <input id="pass" placeholder="Enter password">
+  <button onclick="unlock()">Unlock 💌</button>
+</div>
+
+<!-- FINAL SURPRISE POPUP -->
+<div id="popup">
+  <div>
+    <h2>💍 I Love You Forever 💖</h2>
+    <p>You are my today & all my tomorrows 💋</p>
+    <button onclick="popup.style.display='none'">Close 💕</button>
+  </div>
+</div>
+
+<script>
+setInterval(()=>{
+  let e=document.createElement("div");
+  e.className="float";
+  e.innerHTML=Math.random()>0.5?"💋":"❤️";
+  e.style.left=Math.random()*100+"%";
+  document.body.appendChild(e);
+  setTimeout(()=>e.remove(),6000);
+},500);
+</script>
+
+<div class="book" id="book">
+
+  <div class="page cover">
+    📖 Our Love Book 💖<br>
+    <button onclick="openBook()">Open 💕</button>
+  </div>
+
+  <div class="page page1">
+    <h3>💌 His Name</h3>
+    <input id="name" placeholder="Enter his name ❤️">
+    <button onclick="next1()">Next ➡</button>
+  </div>
+
+  <div class="page page2">
+    <h3>✍️ Love Letter</h3>
+    <textarea id="msg" rows="5"
+      <textarea placeholder="Write from your heart 💋">
+Moina Happy anniversary 😘...ay 4 ta boxor tumi yemn dine muk soijo krila ..yemn morom krila tar babe bohot thank you 🥺...
+blg y buji nupua xokolu ktha mur buja babe thank you 😘...
+blg y kribo nuara morom khini yemn nisarthobhabe diya babe thank you morom 🥺..
+moi ja tumk axanti diu xei axanti bur yemn khong nkora ke soijo kri jua babe thank you 🥺..
+blg hua hola hoito muk aji guriyay pelai thoi gol hoi .... bohot thank you morom bohot thank you 😘😚
+akou yemn dina diya poisa khini babe u thank you 🥺...
+moi xsa y bht lucky jot tumk mur life partner rupe palu morom mur babe yemn bur kora babe thank you 😘
+....once again happy anniversary mur morom 😘
+</textarea>
+    <button onclick="next2()">Next ➡</button>
+  </div>
+
+
+
+<script>
+function unlock(){
+  if(pass.value==="love123"){
+    lock.style.display="none";
+  }else alert("Wrong password 💔");
+}
+function openBook(){book.classList.add("open");}
+function next1(){book.classList.add("open");}
+function next2(){
+  book.classList.add("open2");
+  finalName.innerHTML="<b>My Love "+name.value+" 💖</b>";
+  typeText(msg.value);
+}
+function next3(){book.classList.add("open3");}
+function loadPhoto(i){photo.src=URL.createObjectURL(i.files[0]);}
+function loadSong(i){song.src=URL.createObjectURL(i.files[0]);}
+function playSong(){song.play();}
+
+/* HANDWRITTEN TYPING EFFECT */
+function typeText(text){
+  finalMsg.innerHTML="";
+  let i=0;
+  let timer=setInterval(()=>{
+    finalMsg.innerHTML+=text.charAt(i);
+    i++;
+    if(i>=text.length) clearInterval(timer);
+  },80);
+}
+</script>
+
+</body>
+</html>
